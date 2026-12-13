@@ -1,0 +1,3 @@
+*.m linguist-detectable=true linguist-language=Objective-C
+*.h linguist-detectable=true linguist-language=Objective-C
+assets/*.svg linguist-detectable=false
