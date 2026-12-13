@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar Objective-C (gobjc)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gobjc
+      - name: Testes
+        run: |
+          chmod +x bin/ara379
+          make test
+      - name: Versão e demo
+        run: |
+          ./bin/ara379 --version
+          ./bin/ara379 demo
+      - name: grafico.svg e logo.svg determinísticos
+        run: |
+          make grafico
+          make logo
+          git diff --exit-code assets/grafico.svg assets/logo.svg
