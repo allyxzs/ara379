@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="180" viewBox="0 0 640 180">
+<rect width="640" height="180" fill="#f7f1dc"/>
+<line x1="0" y1="44" x2="640" y2="44" stroke="#b9c8d8" stroke-width="1"/>
+<line x1="0" y1="72" x2="640" y2="72" stroke="#b9c8d8" stroke-width="1"/>
+<line x1="0" y1="100" x2="640" y2="100" stroke="#b9c8d8" stroke-width="1"/>
+<line x1="0" y1="128" x2="640" y2="128" stroke="#b9c8d8" stroke-width="1"/>
+<line x1="0" y1="156" x2="640" y2="156" stroke="#b9c8d8" stroke-width="1"/>
+<line x1="52" y1="0" x2="52" y2="180" stroke="#c96a5e" stroke-width="1.5"/>
+<text x="72" y="66" font-family="monospace" font-size="34" font-weight="bold" fill="#2e4a62">ARA 379</text>
+<text x="72" y="98" font-family="monospace" font-size="16" fill="#20507e">teoria dos martingales em Objective-C</text>
+<text x="72" y="126" font-family="monospace" font-size="15" font-style="italic" fill="#8c3b2e">o jogo justo, em média</text>
+<polyline fill="none" stroke="#20507e" stroke-width="2.5" points="430,120 444,120 444,108 458,108 458,96 472,96 472,108 486,108 486,96 500,96 500,108 514,108 514,120 528,120 528,108 542,108 542,96 556,96 556,84 570,84 570,96 584,96 584,84 598,84 598,96 "/>
+<line x1="424" y1="120" x2="610" y2="120" stroke="#c96a5e" stroke-width="1" stroke-dasharray="4 3"/>
+</svg>
