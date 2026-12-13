@@ -1,0 +1,36 @@
+#!/bin/sh
+# Lançador do ARA 379 — Teoria dos martingales em Objective-C.
+# Compila com gcc/gobjc na primeira execução. Se o gcc do sistema não
+# tiver o front-end Objective-C (cc1obj), usa a extração local dos
+# .debs do Ubuntu 24.04 em ~/objc-ara379 (sem instalar nada no sistema):
+#   apt-get download gobjc-13 gobjc-13-x86-64-linux-gnu libobjc-13-dev
+#   for f in *.deb; do dpkg -x "$f" ~/objc-ara379; done
+DIR=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+cd "$DIR" || exit 1
+if [ -z "${PATH:-}" ]; then PATH="/usr/local/bin:/usr/bin:/bin"; export PATH; fi
+if [ -z "${HOME:-}" ]; then
+  HOME=$(getent passwd "$(id -u)" 2>/dev/null | cut -d: -f6); export HOME
+fi
+precisa=0
+if [ ! -x build/ara379 ]; then precisa=1;
+elif [ src/main.m -nt build/ara379 ] || [ src/Martingales.m -nt build/ara379 ] || [ src/Martingales.h -nt build/ara379 ]; then precisa=1; fi
+if [ "$precisa" -eq 1 ]; then
+  GCC=${CC:-gcc}
+  EXTRA=""
+  if ! echo 'int main(void){return 0;}' | "$GCC" -x objective-c - -o /dev/null 2>/dev/null; then
+    B="$HOME/objc-ara379/usr/libexec/gcc/x86_64-linux-gnu/13"
+    I="$HOME/objc-ara379/usr/lib/gcc/x86_64-linux-gnu/13/include"
+    L="$HOME/objc-ara379/usr/lib/gcc/x86_64-linux-gnu/13"
+    if [ -x "$B/cc1obj" ]; then EXTRA="-B$B/ -I$I -L$L"; fi
+  fi
+  mkdir -p build
+  LOG=$(mktemp "${TMPDIR:-/tmp}/ara379-build.XXXXXX")
+  if ! "$GCC" $EXTRA -O2 -std=gnu11 -Wno-objc-root-class -x objective-c \
+       src/main.m src/Martingales.m -o build/ara379 -lobjc -lm >"$LOG" 2>&1; then
+    cat "$LOG" >&2; rm -f "$LOG"
+    echo "Erro: Objective-C não encontrado. Instale com: sudo apt install gobjc" >&2
+    exit 1
+  fi
+  rm -f "$LOG"
+fi
+exec ./build/ara379 "$@"
